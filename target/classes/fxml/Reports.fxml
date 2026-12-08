@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.spendly.controller.ReportsController"
+            fitToWidth="true" styleClass="bg-dark" style="-fx-background: #0a0f1a; -fx-border-color: transparent;">
+    <VBox fx:id="reportRoot" spacing="16">
+        <HBox spacing="12" alignment="CENTER_LEFT" styleClass="panel">
+            <Label text="Month (YYYY-MM):" styleClass="stat-label"/>
+            <TextField fx:id="monthField" prefWidth="110"/>
+            <Button text="Generate" styleClass="btn-primary" onAction="#loadReport"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="Export CSV" styleClass="btn-ghost" onAction="#exportCsv"/>
+            <Button text="Print / Save PDF" styleClass="btn-ghost" onAction="#printReport"/>
+        </HBox>
+
+        <HBox spacing="14">
+            <VBox spacing="4" styleClass="panel" HBox.hgrow="ALWAYS">
+                <Label text="INCOME" styleClass="stat-label"/>
+                <Label fx:id="incomeLabel" text="Tk 0" styleClass="stat-value, green"/>
+            </VBox>
+            <VBox spacing="4" styleClass="panel" HBox.hgrow="ALWAYS">
+                <Label text="EXPENSE" styleClass="stat-label"/>
+                <Label fx:id="expenseLabel" text="Tk 0" styleClass="stat-value, red"/>
+            </VBox>
+            <VBox spacing="4" styleClass="panel" HBox.hgrow="ALWAYS">
+                <Label text="NET" styleClass="stat-label"/>
+                <Label fx:id="netLabel" text="Tk 0" styleClass="stat-value"/>
+            </VBox>
+            <VBox spacing="4" styleClass="panel" HBox.hgrow="ALWAYS">
+                <Label text="TOP CATEGORY" styleClass="stat-label"/>
+                <Label fx:id="topCatLabel" text="—" styleClass="stat-value, blue"/>
+            </VBox>
+            <VBox spacing="4" styleClass="panel" HBox.hgrow="ALWAYS">
+                <Label text="AVG DAILY EXPENSE" styleClass="stat-label"/>
+                <Label fx:id="avgDailyLabel" text="Tk 0" styleClass="stat-value"/>
+            </VBox>
+        </HBox>
+
+        <VBox spacing="10" styleClass="panel">
+            <Label text="6-Month Income vs Expense" style="-fx-font-weight: bold; -fx-font-size: 15px;"/>
+            <BarChart fx:id="sixMonthChart" prefHeight="280">
+                <xAxis><CategoryAxis label="Month"/></xAxis>
+                <yAxis><NumberAxis label="Tk"/></yAxis>
+            </BarChart>
+        </VBox>
+    </VBox>
+</ScrollPane>

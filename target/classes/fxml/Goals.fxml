@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.spendly.controller.GoalsController" spacing="16">
+    <HBox spacing="10" alignment="CENTER_LEFT" styleClass="panel">
+        <TextField fx:id="titleField" promptText="Goal title (e.g., New Laptop)" HBox.hgrow="ALWAYS"/>
+        <TextField fx:id="targetField" promptText="Target (Tk)" prefWidth="130"/>
+        <DatePicker fx:id="datePicker" promptText="Target date (optional)" prefWidth="160"/>
+        <Button text="Add Goal" styleClass="btn-primary" onAction="#createGoal"/>
+    </HBox>
+
+    <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" styleClass="bg-dark" style="-fx-background: #0a0f1a; -fx-border-color: transparent;">
+        <VBox fx:id="goalsList" spacing="12"/>
+    </ScrollPane>
+</VBox>
