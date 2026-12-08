@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.spendly.controller.TransactionsController" spacing="14">
+    <VBox spacing="10" styleClass="panel">
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <TextField fx:id="searchField" promptText="Search note or category..." HBox.hgrow="ALWAYS"/>
+            <ComboBox fx:id="typeFilter" prefWidth="120"/>
+            <ComboBox fx:id="categoryFilter" prefWidth="150"/>
+            <DatePicker fx:id="fromDate" promptText="From date" prefWidth="135"/>
+            <DatePicker fx:id="toDate" promptText="To date" prefWidth="135"/>
+        </HBox>
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <TextField fx:id="minAmount" promptText="Min Tk" prefWidth="100"/>
+            <TextField fx:id="maxAmount" promptText="Max Tk" prefWidth="100"/>
+            <ComboBox fx:id="sortByCombo" prefWidth="130"/>
+            <ComboBox fx:id="sortDirCombo" prefWidth="100"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="Filter" styleClass="btn-primary" onAction="#applyFilters"/>
+            <Button text="Reset" styleClass="btn-ghost" onAction="#resetFilters"/>
+        </HBox>
+    </VBox>
+
+    <TableView fx:id="txnTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colDate" text="Date" prefWidth="110"/>
+            <TableColumn fx:id="colType" text="Type" prefWidth="90"/>
+            <TableColumn fx:id="colCategory" text="Category" prefWidth="140"/>
+            <TableColumn fx:id="colAmount" text="Amount" prefWidth="120"/>
+            <TableColumn fx:id="colPayment" text="Payment" prefWidth="110"/>
+            <TableColumn fx:id="colNote" text="Note" prefWidth="230"/>
+            <TableColumn fx:id="colActions" text="Actions" prefWidth="150"/>
+        </columns>
+    </TableView>
+
+    <HBox alignment="CENTER_RIGHT" spacing="12">
+        <Label fx:id="pageInfoLabel" text="Page 1 of 1" styleClass="muted"/>
+        <Button fx:id="prevBtn" text="Previous" styleClass="btn-ghost" onAction="#prevPage"/>
+        <Button fx:id="nextBtn" text="Next" styleClass="btn-ghost" onAction="#nextPage"/>
+    </HBox>
+</VBox>
